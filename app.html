@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Harshita Hiranyamayi | AI Engineering Portfolio 2026</title>
+
+<style>
+:root {
+    --bg: #f4f2ff;
+    --card: #ffffff;
+    --primary: #7e22ce;
+    --accent: #c084fc;
+    --text: #1e1b4b;
+}
+
+body.dark {
+    --bg: #0f0f1a;
+    --card: #1a1a2e;
+    --primary: #c084fc;
+    --accent: #7e22ce;
+    --text: #f3f4f6;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    transition: 0.4s ease;
+    line-height: 1.7;
+}
+
+header {
+    position: relative;
+    padding: 4rem 1rem;
+    text-align: center;
+    background: #0f0f1a;
+    color: white;
+    overflow: hidden;
+}
+
+header h1 {
+    font-size: 2.6rem;
+    position: relative;
+    z-index: 2;
+}
+
+header p {
+    position: relative;
+    z-index: 2;
+    opacity: 0.9;
+}
+
+#bgCanvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.toggle {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    border: none;
+    cursor: pointer;
+    z-index: 3;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 2rem auto;
+    padding: 0 1.5rem;
+}
+
+.section {
+    background: var(--card);
+    padding: 2rem;
+    margin-bottom: 2rem;
+    border-radius: 16px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    transition: transform 0.3s ease;
+}
+
+.section:hover {
+    transform: translateY(-6px);
+}
+
+h2 {
+    margin-bottom: 1rem;
+    border-left: 5px solid var(--primary);
+    padding-left: 10px;
+}
+
+.progress-bar {
+    background: #ddd;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 1rem;
+}
+
+.progress {
+    height: 20px;
+    width: 0;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    border-radius: 20px;
+    transition: width 1.5s ease;
+}
+
+.project-card {
+    background: rgba(192,132,252,0.1);
+    padding: 1rem;
+    border-radius: 12px;
+    margin-bottom: 1rem;
+}
+
+.btn {
+    background: var(--primary);
+    color: white;
+    padding: 0.8rem 1.5rem;
+    border-radius: 30px;
+    border: none;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.btn:hover {
+    transform: scale(1.05);
+}
+
+footer {
+    text-align: center;
+    padding: 2rem;
+    opacity: 0.6;
+}
+
+@media (max-width: 768px) {
+    header h1 {
+        font-size: 2rem;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<button class="toggle" onclick="toggleMode()">Toggle Mode</button>
+
+<header>
+<canvas id="bgCanvas"></canvas>
+<h1>Harshita Hiranyamayi</h1>
+<p>Aspiring AI & Engineering Innovator</p>
+</header>
+
+<div class="container">
+
+<div class="section">
+<h2>About Me</h2>
+<p>
+Curious and impact-driven student passionate about artificial intelligence, healthcare innovation, and space engineering. 
+I aim to build technology that improves safety and human life systems.
+</p>
+</div>
+
+<div class="section">
+<h2>Academic Performance</h2>
+
+<p>Class 10 (CBSE) – 90%</p>
+<div class="progress-bar">
+<div class="progress" id="p1"></div>
+</div>
+
+<p>Class 12 (CBSE) – 70% (Target 85%+)</p>
+<div class="progress-bar">
+<div class="progress" id="p2"></div>
+</div>
+
+<p>Diploma in Arts</p>
+
+</div>
+
+<div class="section">
+<h2>Technical Innovation</h2>
+<div class="project-card">
+<h3>Rakshak Bot (2020)</h3>
+<p>
+Road safety device that detects unsafe driving distance and automatically alerts emergency services during accidents.
+</p>
+</div>
+</div>
+
+<div class="section">
+<h2>Project Gallery</h2>
+
+<div class="project-card">
+<h3>Robotics Exploration</h3>
+<p>Sensor-based automation experiments and early AI system prototyping.</p>
+</div>
+
+<div class="project-card">
+<h3>Emergency Alert Concept</h3>
+<p>Prototype design focused on rapid response and healthcare integration.</p>
+</div>
+
+</div>
+
+<div class="section">
+<h2>Athletic Achievements</h2>
+<ul>
+<li>Regional Badminton Champion (2023)</li>
+<li>Competitive Player (2018–Present)</li>
+<li>Multi-Sport Medalist</li>
+</ul>
+</div>
+
+<div class="section">
+<h2>Future Vision</h2>
+<p><strong>Short Term:</strong> AI-powered healthcare systems.</p>
+<p><strong>Long Term:</strong> Satellite & Space Engineering innovation.</p>
+<br>
+<button class="btn" onclick="showContact()">Contact Me</button>
+<p id="contact" style="display:none; margin-top:1rem; font-weight:bold;">
+Email: harshita.h2007@gmail.com <br>
+Phone: 8884034096
+</p>
+</div>
+
+</div>
+
+<footer>
+© 2026 Harshita Hiranyamayi | Engineering Portfolio
+</footer>
+
+<script>
+function toggleMode() {
+    document.body.classList.toggle("dark");
+}
+
+function showContact() {
+    var x = document.getElementById("contact");
+    x.style.display = x.style.display === "none" ? "block" : "none";
+}
+
+window.onload = function() {
+    document.getElementById("p1").style.width = "90%";
+    document.getElementById("p2").style.width = "70%";
+}
+
+// AI Particle Background
+const canvas = document.getElementById('bgCanvas');
+const ctx = canvas.getContext('2d');
+canvas.width = window.innerWidth;
+canvas.height = 300;
+
+let particles = [];
+for (let i = 0; i < 80; i++) {
+    particles.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        radius: 2,
+        dx: Math.random() - 0.5,
+        dy: Math.random() - 0.5
+    });
+}
+
+function animate() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    particles.forEach(p => {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+        ctx.fillStyle = "#c084fc";
+        ctx.fill();
+        p.x += p.dx;
+        p.y += p.dy;
+    });
+    requestAnimationFrame(animate);
+}
+animate();
+</script>
+
+</body>
+</html>
